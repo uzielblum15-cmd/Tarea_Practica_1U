@@ -1,0 +1,85 @@
+/* styles.css */
+:root{
+  --bg:#f7f7fa;
+  --accent:#1f6feb;
+  --muted:#6b7280;
+  --card:#ffffff;
+  --border: #e6e9ef;
+}
+*{box-sizing:border-box}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  background:var(--bg);
+  color:#111827;
+  line-height:1.5;
+}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.site-header{background:linear-gradient(90deg, rgba(31,111,235,0.06), rgba(31,111,235,0.02));border-bottom:1px solid var(--border)}
+.logo{margin:0;padding:1rem;font-size:1.1rem}
+.nav{display:flex;gap:0.5rem;align-items:center}
+.nav-link{padding:0.5rem 0.75rem;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600}
+.nav-link:hover{color:var(--accent)}
+.nav-link.active{background:var(--accent);color:#fff}
+.nav-toggle{display:none;background:none;border:none;font-size:1.25rem;padding:0.5rem}
+
+/* Main layout */
+main.container{display:grid;grid-template-columns:1fr 320px;gap:1.5rem;padding:1.5rem 1rem}
+.section{background:var(--card);border:1px solid var(--border);padding:1rem;border-radius:12px;margin-bottom:1rem}
+.intro h2{font-size:1.6rem;margin:0 0 0.5rem}
+.mi-nombre{font-size:1rem}
+
+/* Tabla */
+table{width:100%;border-collapse:collapse}
+th,td{padding:0.5rem;border-bottom:1px solid var(--border);text-align:left}
+th{background:#fbfdff}
+
+/* Formulario */
+form{display:flex;flex-direction:column;gap:0.5rem}
+input[type="text"],input[type="email"],input[type="number"]{padding:0.6rem;border:1px solid var(--border);border-radius:8px}
+button[type="submit"]{padding:0.6rem 1rem;border:none;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+.form-message{margin-top:0.5rem;color:var(--muted)}
+
+/* Caja con slider */
+.caja-slider .box{height:160px;border-radius:12px;padding:1rem;background:linear-gradient(180deg, rgba(31,111,235,0.06), rgba(0,0,0,0.01));border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem}
+.box-text{margin:0;text-align:center}
+
+/* Galería */
+.gallery{display:flex;gap:0.5rem;flex-wrap:wrap}
+.gallery-item{width:calc(33.333% - 0.33rem);border-radius:8px;cursor:pointer;display:block;object-fit:cover}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);z-index:1000}
+.modal-content{max-width:90vw;max-height:90vh;padding:1rem;background:transparent}
+.modal-content img{max-width:100%;max-height:80vh;border-radius:8px}
+.modal-close{position:absolute;right:1rem;top:1rem;background:#fff;border-radius:50%;border:none;width:36px;height:36px;cursor:pointer}
+
+/* Sidebar */
+.sidebar{background:var(--card);border:1px solid var(--border);padding:1rem;border-radius:12px}
+
+/* Footer */
+.site-footer{margin-top:1rem;padding:1rem 0;border-top:1px solid var(--border);background:transparent}
+
+/* Responsive y media queries (Ejercicio 8) */
+@media (max-width:900px){
+  main.container{grid-template-columns:1fr;}
+  .gallery-item{width:calc(50% - 0.25rem)}
+  .nav-toggle{display:block}
+  .nav{position:absolute;right:1rem;top:64px;flex-direction:column;background:var(--card);padding:0.5rem;border-radius:8px;display:none}
+  .nav.open{display:flex}
+}
+@media (max-width:480px){
+  .gallery-item{width:100%}
+  .intro h2{font-size:1.25rem}
+}
+
+/* Estilos específicos para la sección biografía (Ejercicio 5) */
+.bio{background:linear-gradient(180deg,#ffffff,#f1f6ff);}
+.bio h2{color:var(--accent);font-size:1.25rem}
+
+/* Accesibilidad y pequeñas mejoras */
+a.external::after{content:" 🔗"}
+.nav-link:active{transform:scale(0.99)}
+
+/* Fin de styles.css */

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi primera página web</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Mi primera página web</h1>
+      <nav class="nav" id="main-nav">
+        <a href="#bio" class="nav-link">Biografía</a>
+        <a href="#hobbit" class="nav-link">Pasatiempos</a>
+        <a href="#galeria" class="nav-link">Galería</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="nav-link external">Instagram</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="inicio" class="section intro">
+      <h2>Hola, mundo!</h2>
+      <p class="mi-nombre">Mi nombre es: <strong>Javier Uziel Blum Aragundi</strong></p>
+    </section>
+
+
+    <section id="bio" class="section bio">
+      <h2>Biografía</h2>
+      <p>Aquí va una pequeña biografía. Cambia el texto por tu propia biografía.</p>
+    </section>
+
+    <section id="hobbit" class="section hobbies">
+      <h2>Mis pasatiempos</h2>
+      <p>Enlace a mi red social favorita: <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">Twitter</a></p>
+      <ul>
+        <li>Leer novelas</li>
+        <li>Programar pequeños proyectos</li>
+        <li>Salir a caminar</li>
+      </ul>
+    </section>
+
+    <section class="section tabla">
+      <h2>Países y capitales</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>País</th>
+            <th>Capital</th>
+            <th>Continente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Argentina</td><td>Buenos Aires</td><td>América</td></tr>
+          <tr><td>Japón</td><td>Tokio</td><td>Asia</td></tr>
+          <tr><td>España</td><td>Madrid</td><td>Europa</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contacto" class="section contacto">
+      <h2>Contacto</h2>
+      <form id="contactForm">
+        <label for="name">Nombre</label>
+        <input type="text" id="name" name="name" required placeholder="Tu nombre">
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" required placeholder="tu@correo.com">
+
+        <label for="age">Edad</label>
+        <input type="number" id="age" name="age" min="0" max="120" required placeholder="Edad">
+
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="formMessage" class="form-message" aria-live="polite"></p>
+    </section>
+
+    <section class="section caja-slider">
+      <h2>Caja con slider</h2>
+      <div class="box">
+        <input type="range" id="myRange" min="12" max="40" value="20">
+        <p class="box-text" id="boxText">Texto centrado</p>
+      </div>
+    </section>
+
+    <section id="galeria" class="section galeria">
+      <h2>Galería de pasatiempos</h2>
+      <div class="gallery">
+        <img src="imagenes/Captura-de-pantalla-2014-06-10-a-las-13.26.40.png" alt="Pasatiempo 1" class="gallery-item" tabindex="0">
+        <img src="imagenes/201911012-180x180.jpg" alt="Pasatiempo 2" class="gallery-item" tabindex="0">
+        <img src="imagenes/963658caf91240c06d1dd8cd56649604.webp" alt="Pasatiempo 3" class="gallery-item" tabindex="0">
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <h3>Datos</h3>
+      <p>Alguna información adicional, enlaces o lista de intereses.</p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 — Javier Uziel Blum Aragundi.</p>
+    </div>
+  </footer>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button id="closeModal" class="modal-close">×</button>
+      <img id="modalImg" src="" alt="Imagen ampliada">
+    </div>
+  </div>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const age = document.getElementById('age').value;
+      formMessage.textContent = `Gracias ${name}. Hemos recibido tu mensaje (correo: ${email}, edad: ${age}).`;
+      contactForm.reset();
+    });
+
+    const range = document.getElementById('myRange');
+    const boxText = document.getElementById('boxText');
+    range.addEventListener('input', () => {
+      boxText.style.fontSize = range.value + 'px';
+    });
+
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const closeModal = document.getElementById('closeModal');
+
+    galleryItems.forEach(img => {
+      function open() {
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden', 'false');
+      }
+      img.addEventListener('click', open);
+      img.addEventListener('keypress', (ev) => { if (ev.key === 'Enter') open(); });
+    });
+
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    const navToggle = document.getElementById('navToggle');
+    const mainNav = document.getElementById('main-nav');
+    navToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
+
